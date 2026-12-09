@@ -63,5 +63,15 @@ resource "azurerm_api_management_custom_domain" "api_management_custom_domains" 
       ssl_keyvault_identity_client_id = scm.value.ssl_keyvault_identity_client_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

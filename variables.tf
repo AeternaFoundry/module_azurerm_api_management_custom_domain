@@ -40,6 +40,11 @@ Optional:
         - key_vault_certificate_id (optional)
         - negotiate_client_certificate (optional)
         - ssl_keyvault_identity_client_id (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -85,6 +90,12 @@ EOT
       negotiate_client_certificate    = optional(bool)
       ssl_keyvault_identity_client_id = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
